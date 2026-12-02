@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rio → Brasília · Contagem regressiva</title>
+  <meta name="description" content="Contagem regressiva até a viagem do Rio para Brasília.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div class="sky" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="cloud" style="--top:62%;--dur:90s;--delay:-20s;--s:1"></div>
+      <div class="cloud" style="--top:28%;--dur:120s;--delay:-70s;--s:.8"></div>
+      <div class="cloud" style="--top:80%;--dur:100s;--delay:-45s;--s:1.2"></div>
+      <div class="cloud" style="--top:46%;--dur:140s;--delay:-110s;--s:.7"></div>
+    </div>
+    <div id="map" class="map-layer"></div>
+
+    <main class="layout-center">
+      <section class="countdown-card">
+        <h1 class="countdown-title">Rio → Brasília</h1>
+        <p class="countdown-subtitle">{{ tripLabel }}</p>
+
+        <div v-if="!arrived" class="countdown">
+          <div class="countdown__unit"><div class="countdown__value">{{ parts.d }}</div><div class="countdown__label">dias</div></div>
+          <div class="countdown__unit"><div class="countdown__value">{{ parts.h }}</div><div class="countdown__label">horas</div></div>
+          <div class="countdown__unit"><div class="countdown__value">{{ parts.m }}</div><div class="countdown__label">min</div></div>
+          <div class="countdown__unit"><div class="countdown__value">{{ parts.s }}</div><div class="countdown__label">seg</div></div>
+        </div>
+        <div v-else class="countdown__done">Chegou! ✈️</div>
+
+        <div class="progress"><span class="progress__fill" :style="progressStyle"></span></div>
+        <div class="progress__label">{{ progressPct }}% do caminho percorrido</div>
+      </section>
+    </main>
+
+    <nav class="gallery" aria-label="Fotos">
+      <img
+        v-for="(src, i) in photos"
+        :key="src"
+        class="gallery__thumb"
+        :src="src"
+        :alt="'Foto ' + (i + 1)"
+        loading="lazy"
+        @click="openPhoto(src)"
+      >
+    </nav>
+
+    <div class="lightbox" :class="{ 'lightbox--open': lightboxSrc }" @click="closeLightbox">
+      <img v-if="lightboxSrc" :src="lightboxSrc" alt="">
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

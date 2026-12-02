@@ -1,0 +1,45 @@
+/* Design tokens — estilo cartoon. Única fonte de verdade para cor, tipo, forma e espaço. */
+:root {
+  /* cor */
+  --color-outline: #1d1d3b;
+  --color-paper: #fff8e7;
+  --color-ink: #1d1d3b;
+  --color-ink-muted: #5b5b7a;
+  --color-sky: #7fd3ff;
+  --color-pink: #ff6fa3;
+  --color-sun: #ffd23f;
+  --color-mint: #5fe0b0;
+  --color-track: #ffffff;
+  --color-base: #9ee0ff;
+  --color-sea-top: #aee8ff;
+  --color-sea-bottom: #54b9ee;
+  --color-land: #b8e994;
+  --color-tree: #4fb36b;
+  --color-tree-light: #7fd98e;
+  --color-trunk: #a8704a;
+
+  /* tipografia */
+  --font-family: "Fredoka", "Baloo 2", system-ui, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 15px;
+  --font-size-title: clamp(14px, 2vw, 18px);
+  --font-size-num: clamp(26px, 5vw, 44px);
+  --font-size-done: clamp(24px, 4.5vw, 36px);
+
+  /* espaço e forma */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 18px;
+  --space-6: 24px;
+  --radius-card: 24px;
+  --radius-thumb: 18px;
+  --outline-w: 4px;
+
+  /* sombra cartoon: deslocamento duro, sem blur */
+  --shadow-hard: 6px 6px 0 var(--color-outline);
+  --shadow-hard-sm: 3px 3px 0 var(--color-outline);
+
+  /* movimento */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

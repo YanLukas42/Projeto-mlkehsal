@@ -1,0 +1,314 @@
+/* Estilos base e componentes cartoon. Consome só tokens de tokens.css. */
+* { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  color: var(--color-ink);
+  background: var(--color-base);
+  font-family: var(--font-family);
+}
+
+/* ---- camada: mapa de fundo ---- */
+.map-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+.map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* continente */
+.map-foam {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.8);
+  stroke-width: 18px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.map-shadow { fill: rgb(29 29 59 / 0.22); }
+.map-land {
+  fill: var(--color-land);
+  stroke: var(--color-outline);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* efeito "adesivo": contorno escuro em volta das imagens PNG */
+.sticker {
+  filter:
+    drop-shadow(1.5px 0 0 var(--color-outline)) drop-shadow(-1.5px 0 0 var(--color-outline))
+    drop-shadow(0 1.5px 0 var(--color-outline)) drop-shadow(0 -1.5px 0 var(--color-outline));
+}
+.map-tree { stroke: var(--color-outline); stroke-width: 1.4; stroke-linejoin: round; }
+.map-tree__trunk { fill: var(--color-trunk); }
+.map-tree__crown { fill: var(--color-tree); }
+.map-tree__light { fill: var(--color-tree-light); stroke: none; }
+
+/* ---- camada: céu e mar ---- */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='26'%3E%3Cpath d='M0 13 Q16 1 32 13 T64 13' fill='none' stroke='white' stroke-opacity='0.28' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--color-sea-top), var(--color-sea-bottom));
+}
+
+.sun {
+  position: absolute;
+  top: 28px;
+  right: 44px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-sun);
+  border: var(--outline-w) solid var(--color-outline);
+  box-shadow: var(--shadow-hard-sm);
+}
+.sun::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  border: 5px dashed var(--color-sun);
+  animation: spin 40s linear infinite;
+}
+
+.cloud {
+  position: absolute;
+  top: var(--top);
+  left: 0;
+  width: 110px;
+  height: 34px;
+  background: #fff;
+  border-radius: 34px;
+  /* contorno cartoon por silhueta: 4 sombras duras sem blur */
+  filter:
+    drop-shadow(3px 0 0 var(--color-outline)) drop-shadow(-3px 0 0 var(--color-outline))
+    drop-shadow(0 3px 0 var(--color-outline)) drop-shadow(0 -3px 0 var(--color-outline));
+  transform: translateX(-240px) scale(var(--s));
+  animation: drift var(--dur) linear var(--delay) infinite;
+}
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+.cloud::before { width: 54px; height: 54px; top: -26px; left: 16px; }
+.cloud::after { width: 40px; height: 40px; top: -16px; left: 58px; }
+
+@keyframes drift {
+  to { transform: translateX(calc(100vw + 240px)) scale(var(--s)); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .sun::before { animation: none; }
+  .cloud { transform: translateX(10vw) scale(var(--s)); }
+}
+.map-label {
+  font-family: var(--font-family);
+  font-weight: 700;
+  fill: var(--color-paper);
+  stroke: var(--color-outline);
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+
+/* ---- camada: conteúdo ---- */
+/* contador no topo: deixa Rio, Brasília e os marcos visíveis no mapa */
+.layout-center {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--space-6);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* ---- componentes ---- */
+.countdown-card {
+  pointer-events: auto;
+  background: var(--color-paper);
+  border: var(--outline-w) solid var(--color-outline);
+  border-radius: var(--radius-card);
+  padding: var(--space-4) var(--space-6);
+  box-shadow: var(--shadow-hard);
+  max-width: min(92vw, 520px);
+}
+
+.countdown-title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-pink);
+  text-shadow: var(--shadow-hard-sm) 0 0 var(--color-outline);
+}
+
+.countdown-subtitle {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+.countdown {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.countdown__unit {
+  min-width: clamp(54px, 10vw, 74px);
+  padding: var(--space-2) var(--space-1) var(--space-1);
+  background: var(--color-sky);
+  border: var(--outline-w) solid var(--color-outline);
+  border-radius: 16px;
+  box-shadow: var(--shadow-hard-sm);
+}
+.countdown__unit:nth-child(2) { background: var(--color-sun); }
+.countdown__unit:nth-child(3) { background: var(--color-mint); }
+.countdown__unit:nth-child(4) { background: var(--color-pink); }
+
+.countdown__value {
+  font-size: var(--font-size-num);
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-outline);
+}
+
+.countdown__label {
+  margin-top: 2px;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-outline);
+}
+
+.countdown__done {
+  font-size: var(--font-size-done);
+  font-weight: 700;
+  color: var(--color-pink);
+  text-shadow: var(--shadow-hard-sm) 0 0 var(--color-outline);
+}
+
+.progress {
+  width: min(440px, 75vw);
+  height: 16px;
+  margin: var(--space-4) auto var(--space-2);
+  background: var(--color-track);
+  border: var(--outline-w) solid var(--color-outline);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress__fill {
+  display: block;
+  height: 100%;
+  border-right: var(--outline-w) solid var(--color-outline);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-sun) 0 10px,
+    var(--color-pink) 10px 20px
+  );
+  transition: width 1s linear;
+}
+.progress__label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.plane-icon svg {
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(2px 2px 0 var(--color-outline));
+}
+.plane-icon__rot {
+  transition: transform 0.3s var(--ease-bounce);
+  transform-origin: 50% 50%;
+}
+
+.route-label {
+  white-space: nowrap;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-outline);
+  background: var(--color-paper);
+  border: 2px solid var(--color-outline);
+  border-radius: 99px;
+  padding: 1px 8px;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.gallery {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  padding: var(--space-2) var(--space-4) var(--space-3);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox: esconde a barra, a rolagem continua funcionando */
+}
+.gallery::-webkit-scrollbar { display: none; } /* Chrome, Edge, Safari */
+.gallery__thumb {
+  flex: 0 0 auto;
+  height: clamp(76px, 14vh, 116px);
+  width: auto;
+  border-radius: var(--radius-thumb);
+  border: var(--outline-w) solid var(--color-outline);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-hard-sm);
+  cursor: pointer;
+  scroll-snap-align: center;
+  pointer-events: auto;
+  transition: transform 0.2s var(--ease-bounce);
+}
+.gallery__thumb:hover { transform: translateY(-6px) rotate(-2deg); }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgb(29 29 59 / 0.7);
+  cursor: pointer;
+}
+.lightbox--open { display: flex; }
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  border: var(--outline-w) solid var(--color-paper);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-hard);
+}
+
+/* ---- responsivo ---- */
+@media (max-width: 600px) {
+  .countdown-card { padding: var(--space-3) var(--space-4); }
+  .layout-center { padding-bottom: 160px; }
+}
